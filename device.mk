@@ -6,6 +6,7 @@
 #
 
 LOCAL_PATH := device/zte/P820F03
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -15,17 +16,40 @@ AB_OTA_POSTINSTALL_CONFIG += \
 
 # Boot control HAL
 PRODUCT_PACKAGES += \
+    android.hardware.boot@1.0-service \
+    android.hardware.boot@1.2-service \
+    vendor.sprd.hardware.boot@1.2-service
+
+# Health HAL
+PRODUCT_PACKAGES += \
+    android.hardware.health@2.0-impl \
+    android.hardware.health@2.1-impl \
+    android.hardware.health@2.1-service
+
+ # Dynamic Partition
+PRODUCT_USE_DYNAMIC_PARTITIONS := true   
+
+# Boot control HAL
+PRODUCT_PACKAGES += \
     android.hardware.boot@1.0-impl \
-    android.hardware.boot@1.0-service
+    android.hardware.boot@1.0-impl-recovery \
+    android.hardware.boot@1.2-impl \
+    android.hardware.boot@1.2-impl.recovery \
+    vendor.sprd.hardware.boot@1.2-impl \
+    vendor.sprd.hardware.boot@1.2-impl.recovery
+
+PRODUCT_PACKAGES += \
+    bootctrl.recovery \
+    unisoc.bootctrl
 
 PRODUCT_PACKAGES += \
     bootctrl.ums9620
+    
+ENABLE_VIRTUAL_AB := true
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 
-PRODUCT_STATIC_BOOT_CONTROL_HAL := \
-    bootctrl.ums9620 \
-    libgptutils \
-    libz \
-    libcutils
+PRODUCT_PACKAGES_DEBUG += \
+    update_engine_client 
 
 PRODUCT_PACKAGES += \
     otapreopt_script \
@@ -33,3 +57,15 @@ PRODUCT_PACKAGES += \
     update_engine \
     update_verifier \
     update_engine_sideload
+
+# Dynamic partitions
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
+PRODUCT_PACKAGES += \
+    mkfs.erofs.recovery \
+    dump.erofs.recovery \
+    fsck.erofs.recovery
+
+PRODUCT_PACKAGES += \
+    android.hardware.fastboot@1.0-impl-mock \
+    fastbootd

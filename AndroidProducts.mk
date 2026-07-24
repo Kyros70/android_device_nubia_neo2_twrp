@@ -6,9 +6,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_P820F03.mk
+    $(LOCAL_DIR)/twrp_P820F03.mk
 
 COMMON_LUNCH_CHOICES := \
-    omni_P820F03-user \
-    omni_P820F03-userdebug \
-    omni_P820F03-eng
+    twrp_P820F03-eng
