@@ -26,3 +26,4 @@
 /pmsys                   emmc     /dev/block/by-name/pm_sys                    flags=display=pmsys;slotselect;backup=1
 /fbootlogo               emmc     /dev/block/by-name/fbootlogo                 flags=display="Fastboot logo";backup=1
 /logo                    emmc     /dev/block/by-name/logo                      flags=display="Boot logo";backup=1
+/ztecfg                  ext4     /dev/block/by-name/ztecfg                    flags=display=ztecfg;backup=1
